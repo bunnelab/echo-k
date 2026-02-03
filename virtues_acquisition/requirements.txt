@@ -1,0 +1,4 @@
+-r ../requirements.txt
+einops
+safetensors
+huggingface_hub

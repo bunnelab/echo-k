@@ -1,0 +1,6 @@
+[submodule "ext/virtues"]
+	path = ext/virtues
+	url = https://github.com/bunnelab/virtues.git
+[submodule "ext/spora-io"]
+	path = ext/spora-io
+	url = https://github.com/bunnelab/spora-io.git

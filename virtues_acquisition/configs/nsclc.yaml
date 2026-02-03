@@ -1,0 +1,46 @@
+# Run from the repository root. Replace ??? or supply OmegaConf dotlist overrides.
+# The panel, initial marker and original split manifest must come from the experiment.
+# Cords cancer_type/grade labels are prepared separately with prepare-tasks;
+# see configs/cords2024cancer_tasks.yaml. Labels never enter this acquisition config.
+seed: 42
+device: cuda
+run_dir: runs/virtues/nsclc/seed_${seed}
+split: test
+initial_marker: ???
+episode_length: 10  # acquisitions AFTER the free initial marker
+total_timesteps: 300000
+n_eval_points: 100
+policy_checkpoint: null  # default: this run's best checkpoint by validation reward
+observed_markers: null  # embed command only: null = full configured panel
+
+data:
+  splits_file: ???  # CSV: tissue_id,patient_id,split; split is train | val | test
+  markers: ???  # ordered list of channel_name values, identical across all splits
+  spora:
+    name: cords2024cancer
+    path: ???  # local spora dataset root, containing metadata/, imc/, segmentations/
+    modality: imc
+    resolution: 1.0
+    standardization: quantile_clipping_log1p/uq_0.99_image
+    disable_quantile_mask: true
+    filter_list: [gaussian_blur]
+    use_mean_std: true
+    replace_nuclear_uniprot_ids: false
+    verbose: false
+
+model:
+  checkpoint: ???  # use the path printed by: bash virtues_acquisition/run.sh download-model
+  marker_embeddings_dir: ???  # UniProt-ID.pt files; official weights use esm2_t30_150M_UR50D
+  kwargs: {}  # upstream MultiplexVirtues constructor defaults; override for your checkpoint
+
+embedding:
+  tile_size: 128
+  stride: 42
+  batch_size: 32
+
+reward:
+  rew_strength: 1.5
+  high_rew_length: 5
+
+# Forwarded to MaskablePPO. Unspecified PPO settings retain SB3 defaults.
+rl_kwargs: {}

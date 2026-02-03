@@ -1,0 +1,16 @@
+numpy
+pandas
+matplotlib
+tqdm
+loguru
+omegaconf
+
+torch
+torchvision
+
+gymnasium
+stable-baselines3
+sb3-contrib
+wandb
+tensorboard
+rich

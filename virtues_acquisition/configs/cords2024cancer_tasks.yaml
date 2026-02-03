@@ -1,0 +1,8 @@
+# Metadata only; no images, weights, marker panel, or GPU are needed.
+# bash virtues_acquisition/run.sh prepare-tasks config=virtues_acquisition/configs/cords2024cancer_tasks.yaml data_dir=/path/to/cords2024cancer
+data_dir: ???
+output_dir: runs/virtues/cords2024cancer/tasks
+tasks: [cancer_type, grade]
+# null preserves source train/test assignments; no validation split is invented.
+# To align tasks with an acquisition run, supply its train/val/test split CSV.
+splits_file: null

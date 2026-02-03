@@ -1,0 +1,42 @@
+# Copy this file and configure your spora-format multiplex dataset.
+seed: 42
+device: cuda
+run_dir: runs/virtues/${data.spora.name}/seed_${seed}
+split: test
+initial_marker: ???
+episode_length: 10  # acquisitions after the free initial marker; less than panel size
+total_timesteps: 300000
+n_eval_points: 100
+policy_checkpoint: null
+observed_markers: null
+
+data:
+  splits_file: ???  # CSV columns: tissue_id, patient_id, split (train | val | test)
+  markers: ???  # ordered channel_name values shared by every selected tissue
+  spora:
+    name: ???
+    path: ???  # dataset root in the spora directory layout
+    modality: ???  # imc, codex, cycif or mibi
+    resolution: 1.0  # microns per pixel; must match the stored resolution
+    standardization: quantile_clipping_log1p/uq_0.99_image
+    disable_quantile_mask: true
+    filter_list: [gaussian_blur]
+    use_mean_std: true
+    replace_nuclear_uniprot_ids: false
+    verbose: false
+
+model:
+  checkpoint: ???
+  marker_embeddings_dir: ???  # one [UniProtID].pt file per marker
+  kwargs: {}
+
+embedding:
+  tile_size: 128
+  stride: 42
+  batch_size: 32
+
+reward:
+  rew_strength: 1.5
+  high_rew_length: 5
+
+rl_kwargs: {}
